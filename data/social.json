@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "platform": "Instagram", "url": "https://www.instagram.com/your-page" },
+    { "platform": "Facebook", "url": "https://www.facebook.com/your-page" },
+    { "platform": "YouTube", "url": "https://www.youtube.com/@your-channel" }
+  ]
+}

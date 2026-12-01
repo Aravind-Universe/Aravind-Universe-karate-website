@@ -1,0 +1,35 @@
+{
+  "name": "Your Dojo Name",
+  "tagline": "Discipline, respect and strength for every age and level.",
+  "kanji": "空手",
+  "sections": {
+    "about": {
+      "menu": "About Us",
+      "title": "About Us"
+    },
+    "gallery": {
+      "menu": "Gallery",
+      "title": "Gallery"
+    },
+    "branches": {
+      "menu": "Our Branches",
+      "title": "Our Branches"
+    },
+    "social": {
+      "menu": "Social Media",
+      "title": "Our Social Media"
+    }
+  },
+  "button_primary": "Find a branch",
+  "button_secondary": "About us",
+  "maps_button_text": "Open in Google Maps",
+  "download_text": "Download",
+  "footer_text": "",
+  "colors": {
+    "accent": "#ff7a7a",
+    "about_bg": "#ece6ff",
+    "gallery_bg": "#daf6e9",
+    "branches_bg": "#dbeeff",
+    "social_bg": "#fff0cf"
+  }
+}

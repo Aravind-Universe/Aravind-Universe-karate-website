@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "event": "Annual Belt Grading",
+      "date": "March 2026",
+      "photos": [
+        "images/uploads/sample-1.jpg",
+        "images/uploads/sample-2.jpg",
+        "images/uploads/sample-3.jpg"
+      ]
+    },
+    {
+      "event": "District Championship",
+      "date": "June 2026",
+      "photos": [
+        "images/uploads/sample-4.jpg",
+        "images/uploads/sample-5.jpg"
+      ]
+    }
+  ]
+}

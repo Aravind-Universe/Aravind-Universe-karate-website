@@ -1,0 +1,123 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: sections
+    label: Website Sections
+    files:
+      - label: Site Settings (names, titles, buttons, colours)
+        name: site
+        file: data/site.json
+        fields:
+          - { label: School name, name: name, widget: string }
+          - { label: Tagline under the name, name: tagline, widget: string }
+          - { label: Kanji in the circle, name: kanji, widget: string, required: false }
+          - label: Menu and section titles
+            name: sections
+            widget: object
+            collapsed: true
+            fields:
+              - label: About section
+                name: about
+                widget: object
+                fields:
+                  - { label: Menu name, name: menu, widget: string }
+                  - { label: Section title, name: title, widget: string }
+              - label: Gallery section
+                name: gallery
+                widget: object
+                fields:
+                  - { label: Menu name, name: menu, widget: string }
+                  - { label: Section title, name: title, widget: string }
+              - label: Branches section
+                name: branches
+                widget: object
+                fields:
+                  - { label: Menu name, name: menu, widget: string }
+                  - { label: Section title, name: title, widget: string }
+              - label: Social media section
+                name: social
+                widget: object
+                fields:
+                  - { label: Menu name, name: menu, widget: string }
+                  - { label: Section title, name: title, widget: string }
+          - { label: First button (top of page), name: button_primary, widget: string }
+          - { label: Second button (top of page), name: button_secondary, widget: string }
+          - { label: Maps button text, name: maps_button_text, widget: string }
+          - { label: Photo download text, name: download_text, widget: string }
+          - { label: Footer text (leave empty for automatic), name: footer_text, widget: string, required: false }
+          - label: Colours
+            name: colors
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Button colour, name: accent, widget: color, required: false }
+              - { label: About background, name: about_bg, widget: color, required: false }
+              - { label: Gallery background, name: gallery_bg, widget: color, required: false }
+              - { label: Branches background, name: branches_bg, widget: color, required: false }
+              - { label: Social media background, name: social_bg, widget: color, required: false }
+
+      - label: About Us
+        name: about
+        file: data/about.json
+        fields:
+          - { label: About text, name: text, widget: text }
+          - label: Highlights (numbers)
+            name: highlights
+            widget: list
+            label_singular: highlight
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Number, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+
+      - label: Gallery
+        name: gallery
+        file: data/gallery.json
+        fields:
+          - label: Events
+            name: items
+            widget: list
+            label_singular: event
+            summary: "{{fields.event}}"
+            fields:
+              - { label: Event name, name: event, widget: string }
+              - { label: Date, name: date, widget: string, required: false }
+              - label: Photos of this event
+                name: photos
+                widget: list
+                label_singular: photo
+                field: { label: Photo, name: image, widget: image }
+
+      - label: Our Branches
+        name: branches
+        file: data/branches.json
+        fields:
+          - label: Branches
+            name: items
+            widget: list
+            label_singular: branch
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Branch name, name: name, widget: string }
+              - { label: Address, name: address, widget: string }
+              - { label: Class timings, name: timings, widget: string, required: false }
+              - { label: Google Maps link, name: maps_url, widget: string, hint: "Open the place in Google Maps, tap Share, copy link" }
+
+      - label: Our Social Media
+        name: social
+        file: data/social.json
+        fields:
+          - label: Social pages
+            name: items
+            widget: list
+            label_singular: page
+            summary: "{{fields.platform}}"
+            fields:
+              - { label: Platform name, name: platform, widget: string }
+              - { label: Page link, name: url, widget: string }

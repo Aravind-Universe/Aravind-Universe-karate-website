@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "name": "Main Branch", "address": "Street, Area, City", "timings": "Mon to Sat, 6 to 8 AM and 5 to 8 PM", "maps_url": "https://maps.google.com/?q=Your+Dojo+Main+Branch" },
+    { "name": "Second Branch", "address": "Street, Area, City", "timings": "Mon to Fri, 5 to 8 PM", "maps_url": "https://maps.google.com/?q=Your+Dojo+Second+Branch" }
+  ]
+}

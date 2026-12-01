@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karate Academy</title>
+<meta name="description" content="Karate training school: about us, gallery, branches and social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Source+Sans+3:wght@400;600&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffaf5;--ink:#2b2540;--mute:#6b6580;--coral:#ff7a7a;--lav:#ece6ff;--mint:#daf6e9;--sky:#dbeeff;--shadow:0 8px 24px rgba(80,60,140,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:18px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,250,245,.92);backdrop-filter:blur(8px)}
+.belts{height:8px;background:linear-gradient(90deg,#fff 0 14.28%,#ffd84d 0 28.56%,#ffa24d 0 42.84%,#5ed39a 0 57.12%,#5aa9ff 0 71.4%,#b0825a 0 85.68%,#2b2540 0)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:30px;text-decoration:none}
+nav ul{display:flex;gap:8px;list-style:none;font-weight:600}
+nav ul a{text-decoration:none;padding:6px 14px;border-radius:999px;display:block}
+nav li:nth-child(1) a:hover{background:#d9ceff}nav li:nth-child(2) a:hover{background:#bdeedb}
+nav li:nth-child(3) a:hover{background:#bfe0ff}nav li:nth-child(4) a:hover{background:#ffe69a}
+.top{background:linear-gradient(135deg,#ffe3d3 0%,#ffdff0 50%,#e9e2ff 100%);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:72px 0 96px}
+.hero h1{font-size:clamp(56px,10vw,124px);letter-spacing:-.01em}
+.hero p{font-size:22px;color:var(--mute);max-width:28ch;margin:22px 0 32px}
+.sun{aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ff7a7a,#ffb36b);color:#fff;display:grid;place-items:center;
+ font:900 clamp(56px,9vw,110px)/1 "Noto Serif JP",serif;letter-spacing:.04em;writing-mode:vertical-rl;
+ box-shadow:0 0 0 16px rgba(255,255,255,.6),0 0 0 34px rgba(255,255,255,.35);margin:34px;
+ animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.btn{display:inline-block;padding:13px 28px;margin:0 10px 10px 0;background:var(--coral);color:var(--ink);border:2px solid var(--coral);border-radius:999px;text-decoration:none;font-weight:600;cursor:pointer;font-size:17px;font-family:inherit;box-shadow:var(--shadow);transition:transform .2s}
+.btn.alt{background:#fff;border-color:#fff}
+.btn:hover{transform:translateY(-3px)}
+section{padding:84px 0}
+#about{background:var(--about-bg,var(--lav))}#gallery{background:var(--gallery-bg,var(--mint))}
+#branches{background:var(--branches-bg,var(--sky))}#social{background:var(--social-bg,linear-gradient(135deg,#fff2c2,#ffdff0))}
+h2{font-size:clamp(44px,7vw,72px);margin-bottom:40px;display:inline-block;background:#fff;padding:12px 30px 8px;border-radius:999px;box-shadow:var(--shadow)}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+.about p{white-space:pre-line;max-width:62ch}
+.stats{list-style:none;display:grid;gap:16px;align-content:start}
+.stats li{padding:18px 24px;border-radius:22px;box-shadow:var(--shadow)}
+.stats li:nth-child(4n+1){background:#ffd6d6}.stats li:nth-child(4n+2){background:#fff2b8}
+.stats li:nth-child(4n+3){background:#c9f0dd}.stats li:nth-child(4n){background:#cfe5ff}
+.stats b{display:block;font:800 52px/1 "Big Shoulders Display",Impact,sans-serif}
+.stats span{color:var(--mute)}
+.event{background:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow);margin-bottom:28px}
+.ehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:18px}
+.ehead h3{font-size:40px}.ehead span{color:var(--mute)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 16px}
+figure .pic{aspect-ratio:4/3;background:#f0ecf7;overflow:hidden;border-radius:16px;display:grid;place-items:center;color:var(--mute);font-size:15px}
+figure img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .3s}
+figure img:hover{transform:scale(1.06)}
+.pic.ph img{display:none}.pic.ph::after{content:"Photo coming soon"}
+figure>a{display:inline-block;margin-top:8px;font-weight:600;font-size:15px;text-decoration:none;padding:5px 16px;border-radius:999px;background:#ffd6d6}
+.photos figure:nth-child(4n+2)>a{background:#d9ceff}.photos figure:nth-child(4n+3)>a{background:#bdeedb}.photos figure:nth-child(4n)>a{background:#fff2b8}
+.branch{display:grid;grid-template-columns:1fr 1.3fr auto;gap:12px 32px;align-items:center;padding:24px 28px;margin-bottom:18px;background:#fff;border-radius:22px;border-left:12px solid var(--coral);box-shadow:var(--shadow)}
+.branch:nth-child(4n+2){border-color:#8c7bff}.branch:nth-child(4n+3){border-color:#3fc39a}.branch:nth-child(4n){border-color:#ffb020}
+.branch h3{font-size:36px}
+.branch p{color:var(--mute)}
+.branch .btn{margin:0}
+.social{display:flex;flex-wrap:wrap;gap:16px}
+.social a{font:800 clamp(30px,5vw,48px)/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;padding:16px 34px 12px;border-radius:999px;box-shadow:var(--shadow);transition:transform .2s;background:#ffc9c9}
+.social a:nth-child(5n+2){background:#d9ceff}.social a:nth-child(5n+3){background:#bdeedb}
+.social a:nth-child(5n+4){background:#bfe0ff}.social a:nth-child(5n){background:#ffe69a}
+.social a:hover{transform:translateY(-4px) scale(1.03)}
+.empty{color:var(--mute)}
+footer{background:var(--ink);color:#fff;padding:30px 0;font-size:16px}
+.lb{position:fixed;inset:0;background:rgba(43,37,64,.93);display:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;z-index:9;padding:16px}
+.lb.show{display:grid}
+.lbbox{text-align:center}.lb img{max-width:100%;max-height:76vh;border-radius:14px}
+.lbbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#fff;margin-top:14px;text-align:left}
+.lbbar .btn{margin:0 0 0 8px;padding:9px 20px}
+.nb{width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:30px;line-height:1;cursor:pointer;color:var(--ink)}
+@media (max-width:780px){
+ .hero,.about{grid-template-columns:1fr;gap:36px}
+ .sun{max-width:230px;order:-1;margin:24px}
+ .branch{grid-template-columns:1fr}
+ nav ul{gap:2px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="belts" aria-hidden="true"></div>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="#top" id="brand">Karate Academy</a>
+  <ul>
+   <li><a href="#about" data-k="about">About Us</a></li>
+   <li><a href="#gallery" data-k="gallery">Gallery</a></li>
+   <li><a href="#branches" data-k="branches">Our Branches</a></li>
+   <li><a href="#social" data-k="social">Social Media</a></li>
+  </ul>
+ </nav>
+</header>
+
+<main id="top">
+ <div class="top"><div class="wrap hero">
+  <div>
+   <h1 id="name">Karate Academy</h1>
+   <p id="tagline"></p>
+   <a class="btn" id="btn1" href="#branches">Find a branch</a>
+   <a class="btn alt" id="btn2" href="#about">About us</a>
+  </div>
+  <div class="sun" id="kanji" aria-hidden="true">空手</div>
+ </div></div>
+
+ <section id="about"><div class="wrap">
+  <h2 data-t="about">About Us</h2>
+  <div class="about"><p id="about-text"></p><ul class="stats" id="stats"></ul></div>
+ </div></section>
+
+ <section id="gallery"><div class="wrap">
+  <h2 data-t="gallery">Gallery</h2>
+  <div class="grid" id="gallery-grid"></div>
+ </div></section>
+
+ <section id="branches"><div class="wrap">
+  <h2 data-t="branches">Our Branches</h2>
+  <div id="branch-list"></div>
+ </div></section>
+
+ <section id="social"><div class="wrap">
+  <h2 data-t="social">Our Social Media</h2>
+  <div class="social" id="social-list"></div>
+ </div></section>
+</main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><button class="nb" id="lb-prev" aria-label="Previous photo">&lsaquo;</button><div class="lbbox"><img alt=""><div class="lbbar"><span id="lb-cap"></span><span><a class="btn" id="lb-dl" download>Download</a><button class="btn alt" id="lb-close" type="button">Close</button></span></div></div><button class="nb" id="lb-next" aria-label="Next photo">&rsaquo;</button></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  e.append(...kids.filter(x => x != null));
+  return e;
+};
+const load = f => fetch('data/' + f + '.json').then(r => r.json());
+const empty = (el, msg) => el.append(h('p', { class: 'empty' }, msg));
+
+Promise.all(['site', 'about', 'gallery', 'branches', 'social'].map(load))
+.then(([site, about, gallery, branches, social]) => {
+  document.title = site.name;
+  $('#brand').textContent = $('#name').textContent = site.name;
+  $('#tagline').textContent = site.tagline || '';
+  if (site.kanji) $('#kanji').textContent = site.kanji;
+  $('#footer').textContent = site.footer_text || ('© ' + new Date().getFullYear() + ' ' + site.name);
+  const S = site.sections || {};
+  ['about', 'gallery', 'branches', 'social'].forEach(k => {
+    const s = S[k] || {};
+    if (s.menu) $('nav a[data-k=' + k + ']').textContent = s.menu;
+    if (s.title) $('h2[data-t=' + k + ']').textContent = s.title;
+  });
+  if (site.button_primary) $('#btn1').textContent = site.button_primary;
+  if (site.button_secondary) $('#btn2').textContent = site.button_secondary;
+  const C = site.colors || {}, st = document.documentElement.style;
+  [['accent','--coral'],['about_bg','--about-bg'],['gallery_bg','--gallery-bg'],['branches_bg','--branches-bg'],['social_bg','--social-bg']]
+    .forEach(([k, v]) => C[k] && st.setProperty(v, C[k]));
+
+  $('#about-text').textContent = about.text || '';
+  (about.highlights || []).forEach(s =>
+    $('#stats').append(h('li', {}, h('b', {}, s.value), h('span', {}, s.label))));
+
+  const grid = $('#gallery-grid'), lb = $('#lb'), lbImg = lb.querySelector('img'), lbDl = $('#lb-dl'), lbCap = $('#lb-cap');
+  const dlText = site.download_text || 'Download';
+  lbDl.textContent = dlText;
+  let cur = [], idx = 0, curEvent = '';
+  const show = i => {
+    idx = (i + cur.length) % cur.length;
+    lbImg.src = lbDl.href = cur[idx];
+    lbCap.textContent = curEvent + ' (' + (idx + 1) + ' of ' + cur.length + ')';
+    lb.classList.add('show');
+  };
+  (gallery.items || []).forEach(g => {
+    const photos = g.photos || (g.image ? [g.image] : []);
+    const row = h('div', { class: 'photos' });
+    photos.forEach((src, i) => {
+      const img = h('img', { src, alt: g.event + ' photo ' + (i + 1), loading: 'lazy' });
+      const pic = h('div', { class: 'pic' }, img);
+      img.onerror = () => pic.classList.add('ph');
+      img.onclick = () => { cur = photos; curEvent = g.event; show(i); };
+      row.append(h('figure', {}, pic, h('a', { href: src, download: '' }, dlText)));
+    });
+    const count = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+    grid.append(h('article', { class: 'event' },
+      h('div', { class: 'ehead' }, h('h3', {}, g.event), h('span', {}, (g.date ? g.date + ', ' : '') + count)), row));
+  });
+  if (!grid.children.length) empty(grid, 'Photos will be added soon.');
+  $('#lb-prev').onclick = () => show(idx - 1);
+  $('#lb-next').onclick = () => show(idx + 1);
+  $('#lb-close').onclick = () => lb.classList.remove('show');
+  lb.onclick = e => { if (e.target === lb) lb.classList.remove('show'); };
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('show')) return;
+    if (e.key === 'Escape') lb.classList.remove('show');
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  const bl = $('#branch-list');
+  (branches.items || []).forEach(b => bl.append(h('div', { class: 'branch' },
+    h('h3', {}, b.name),
+    h('div', {}, h('p', {}, b.address), b.timings ? h('p', {}, b.timings) : null),
+    h('a', { class: 'btn', href: b.maps_url, target: '_blank', rel: 'noopener' }, site.maps_button_text || 'Open in Google Maps'))));
+  if (!bl.children.length) empty(bl, 'Branch details will be added soon.');
+
+  const sl = $('#social-list');
+  (social.items || []).forEach(s =>
+    sl.append(h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.platform)));
+  if (!sl.children.length) empty(sl, 'Social links will be added soon.');
+})
+.catch(() => { $('#tagline').textContent = 'Content could not be loaded. Open this site through Netlify or a local server.'; });
+</script>
+</body>
+</html>
