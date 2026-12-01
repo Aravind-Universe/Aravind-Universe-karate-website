@@ -35,6 +35,8 @@ nav li:nth-child(3) a:hover{background:#bfe0ff}nav li:nth-child(4) a:hover{backg
  animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.sun.logo{background:#fff;writing-mode:horizontal-tb;overflow:hidden}.sun img{width:100%;height:100%;object-fit:contain}
+.hero.solo{grid-template-columns:1fr}
 .btn{display:inline-block;padding:13px 28px;margin:0 10px 10px 0;background:var(--coral);color:var(--ink);border:2px solid var(--coral);border-radius:999px;text-decoration:none;font-weight:600;cursor:pointer;font-size:17px;font-family:inherit;box-shadow:var(--shadow);transition:transform .2s}
 .btn.alt{background:#fff;border-color:#fff}
 .btn:hover{transform:translateY(-3px)}
@@ -108,7 +110,7 @@ footer{background:var(--ink);color:#fff;padding:30px 0;font-size:16px}
    <a class="btn" id="btn1" href="#branches">Find a branch</a>
    <a class="btn alt" id="btn2" href="#about">About us</a>
   </div>
-  <div class="sun" id="kanji" aria-hidden="true">空手</div>
+  <div class="sun" id="kanji" aria-hidden="true"></div>
  </div></div>
 
  <section id="about"><div class="wrap">
@@ -151,7 +153,10 @@ Promise.all(['site', 'about', 'gallery', 'branches', 'social'].map(load))
   document.title = site.name;
   $('#brand').textContent = $('#name').textContent = site.name;
   $('#tagline').textContent = site.tagline || '';
-  if (site.kanji) $('#kanji').textContent = site.kanji;
+  const sun = $('#kanji');
+  if (site.logo) { sun.classList.add('logo'); sun.append(h('img', { src: site.logo, alt: site.name + ' logo' })); }
+  else if (site.kanji) sun.textContent = site.kanji;
+  else { sun.remove(); document.querySelector('.hero').classList.add('solo'); }
   $('#footer').textContent = site.footer_text || ('© ' + new Date().getFullYear() + ' ' + site.name);
   const S = site.sections || {};
   ['about', 'gallery', 'branches', 'social'].forEach(k => {
