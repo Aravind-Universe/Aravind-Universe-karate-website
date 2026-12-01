@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: Aravind-Universe/Aravind-Universe-karate-website   # change this
+  repo: Aravind-Universe/Aravind-Universe-karate-website
   branch: main
 
 media_folder: images/uploads
@@ -16,7 +16,8 @@ collections:
         fields:
           - { label: School name, name: name, widget: string }
           - { label: Tagline under the name, name: tagline, widget: string }
-          - { label: Kanji in the circle, name: kanji, widget: string, required: false }
+          - { label: Your dojo logo for the circle (optional), name: logo, widget: image, required: false, hint: "Replaces the Chinese letters. Use a square image." }
+          - { label: Chinese/Japanese letters in the circle, name: kanji, widget: string, required: false, hint: "Used only if there is no logo. Leave both empty to remove the circle." }
           - label: Menu and section titles
             name: sections
             widget: object
