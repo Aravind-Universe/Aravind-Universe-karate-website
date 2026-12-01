@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  repo: Aravind-Universe/Aravind-Universe-karate-website   # change this
   branch: main
 
 media_folder: images/uploads
