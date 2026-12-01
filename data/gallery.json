@@ -10,11 +10,15 @@
       ]
     },
     {
-      "event": "District Championship",
-      "date": "June 2026",
+      "event": "Annual Pooja Ceremony",
+      "date": "15 Nov 2026",
       "photos": [
-        "images/uploads/sample-4.jpg",
-        "images/uploads/sample-5.jpg"
+        "/images/uploads/BC1.jpeg",
+        "/images/uploads/BC2.jpeg",
+        "/images/uploads/BC3.jpeg",
+        "/images/uploads/BC4.jpeg",
+        "/images/uploads/BC5.jpeg",
+        "/images/uploads/BC6.jpeg"
       ]
     }
   ]
