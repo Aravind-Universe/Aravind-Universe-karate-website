@@ -85,6 +85,7 @@ collections:
             name: items
             widget: list
             label_singular: event
+            collapsed: false
             summary: "{{fields.event}}"
             fields:
               - { label: Event name, name: event, widget: string }
@@ -93,6 +94,7 @@ collections:
                 name: photos
                 widget: list
                 label_singular: photo
+                collapsed: false
                 field: { label: Photo, name: image, widget: image }
 
       - label: Our Branches

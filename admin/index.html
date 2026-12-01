@@ -8,5 +8,36 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+  try {
+    var h = window.h, createClass = window.createClass;
+    var src = function (get, p) { var a = get(p); return (a && (a.url || a.toString())) || p; };
+    var Gallery = createClass({
+      render: function () {
+        var get = this.props.getAsset, d = this.props.entry.getIn(['data', 'items']);
+        var events = d && d.toJS ? d.toJS() : [];
+        return h('div', { style: { padding: '16px', fontFamily: 'sans-serif' } }, events.map(function (ev, i) {
+          var ph = Array.isArray(ev.photos) ? ev.photos : (ev.photos ? [ev.photos] : []);
+          return h('div', { key: i, style: { marginBottom: '22px' } },
+            h('h3', { style: { margin: '0 0 4px' } }, ev.event || '(event name)'),
+            h('p', { style: { margin: '0 0 8px', color: '#666' } }, (ev.date ? ev.date + ', ' : '') + ph.length + ' photo(s) uploaded'),
+            h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } }, ph.map(function (p, j) {
+              return h('img', { key: j, src: src(get, p), style: { width: '110px', height: '82px', objectFit: 'cover', borderRadius: '8px' } });
+            })));
+        }));
+      }
+    });
+    var Site = createClass({
+      render: function () {
+        var e = this.props.entry, logo = e.getIn(['data', 'logo']);
+        return h('div', { style: { padding: '16px', fontFamily: 'sans-serif' } },
+          h('h2', {}, e.getIn(['data', 'name']) || ''), h('p', {}, e.getIn(['data', 'tagline']) || ''),
+          logo ? h('img', { src: src(this.props.getAsset, logo), style: { width: '140px', height: '140px', objectFit: 'contain', borderRadius: '50%', background: '#fff', border: '1px solid #ddd' } }) : null);
+      }
+    });
+    CMS.registerPreviewTemplate('gallery', Gallery);
+    CMS.registerPreviewTemplate('site', Site);
+  } catch (err) { console.warn('Preview not available', err); }
+  </script>
 </body>
 </html>

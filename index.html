@@ -148,8 +148,9 @@ const h = (tag, attrs = {}, ...kids) => {
 const load = f => fetch('data/' + f + '.json').then(r => r.json());
 const empty = (el, msg) => el.append(h('p', { class: 'empty' }, msg));
 
-Promise.all(['site', 'about', 'gallery', 'branches', 'social'].map(load))
-.then(([site, about, gallery, branches, social]) => {
+Promise.all([...['site', 'about', 'gallery', 'branches', 'social'].map(load),
+  fetch('data/gallery-auto.json').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))])
+.then(([site, about, gallery, branches, social, auto]) => {
   document.title = site.name;
   $('#brand').textContent = $('#name').textContent = site.name;
   $('#tagline').textContent = site.tagline || '';
@@ -184,8 +185,8 @@ Promise.all(['site', 'about', 'gallery', 'branches', 'social'].map(load))
     lbCap.textContent = curEvent + ' (' + (idx + 1) + ' of ' + cur.length + ')';
     lb.classList.add('show');
   };
-  (gallery.items || []).forEach(g => {
-    const photos = g.photos || (g.image ? [g.image] : []);
+  [...(gallery.items || []), ...(auto.items || [])].forEach(g => {
+    const photos = Array.isArray(g.photos) ? g.photos : (g.photos ? [g.photos] : (g.image ? [g.image] : []));
     const row = h('div', { class: 'photos' });
     photos.forEach((src, i) => {
       const img = h('img', { src, alt: g.event + ' photo ' + (i + 1), loading: 'lazy' });
