@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Upload event photos</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#fffaf5;color:#2b2540}
+h1{margin:0 0 6px}label{display:block;font-weight:600;margin:16px 0 6px}
+input,select{font:inherit;padding:10px 12px;border:2px solid #d9ceff;border-radius:12px;width:100%;background:#fff;box-sizing:border-box}
+button{font:inherit;font-weight:600;padding:12px 28px;border:0;border-radius:999px;background:#ff7a7a;color:#2b2540;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.5;cursor:not-allowed}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#thumbs img{width:96px;height:72px;object-fit:cover;border-radius:10px}
+#log{margin-top:16px;font-weight:600}.ok{color:#17803d}.err{color:#b3261e}[hidden]{display:none!important}
+</style></head><body>
+<h1>Upload event photos</h1>
+<p>Choose many photos at once. They are saved together, and the Gallery on your website updates in 1 to 2 minutes. <a href="./">Back to the editor</a></p>
+<p id="auth" class="err" hidden>Please <a href="./">open the editor</a>, log in with GitHub, and then come back to this page.</p>
+
+<label for="existing">Event</label>
+<select id="existing"><option value="">New event</option></select>
+<div id="newbox">
+  <label for="name">Event name</label><input id="name" placeholder="District Championship">
+  <label for="month">Month of the event</label><input id="month" type="month">
+</div>
+<label for="files">Photos (select many)</label>
+<input id="files" type="file" accept="image/*" multiple>
+<label style="font-weight:400"><input id="resize" type="checkbox" checked style="width:auto"> Make very large photos smaller (recommended, keeps the website fast)</label>
+<div id="thumbs"></div>
+<button id="go">Upload photos</button>
+<div id="log"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const log = (t, c) => { $('#log').textContent = t; $('#log').className = c || ''; };
+let token = null, repo = '', branch = 'main';
+
+function findToken() {
+  const keys = ['decap-cms-user', 'netlify-cms-user'];
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/-user$/.test(k) && !keys.includes(k)) keys.push(k); }
+  for (const k of keys) { try { const u = JSON.parse(localStorage.getItem(k) || 'null'); if (u && u.token) return u.token; } catch (e) {} }
+  return null;
+}
+async function api(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + repo + path, Object.assign({}, opt, {
+    headers: { Authorization: 'token ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } }));
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw new Error(r.status + ' ' + m); }
+  return r.json();
+}
+(async () => {
+  try {
+    const cfg = await (await fetch('config.yml')).text();
+    repo = (cfg.match(/^\s*repo:\s*([^\s#]+)/m) || [])[1];
+    branch = (cfg.match(/^\s*branch:\s*([^\s#]+)/m) || [])[1] || 'main';
+  } catch (e) {}
+  token = findToken();
+  if (!token || !repo) { $('#auth').hidden = false; $('#go').disabled = true; return; }
+  try {
+    (await api('/contents/gallery?ref=' + branch)).filter(x => x.type === 'dir').forEach(d => {
+      const o = document.createElement('option'); o.value = o.textContent = d.name; $('#existing').append(o);
+    });
+  } catch (e) {}
+})();
+$('#existing').onchange = () => { $('#newbox').hidden = !!$('#existing').value; };
+$('#files').onchange = () => {
+  const box = $('#thumbs'); box.replaceChildren();
+  [...$('#files').files].slice(0, 60).forEach(f => { const i = new Image(); i.src = URL.createObjectURL(f); box.append(i); });
+  log($('#files').files.length + ' photo(s) selected.');
+};
+async function prep(f) {
+  let blob = f, name = f.name;
+  if ($('#resize').checked && /^image\/(jpeg|png|webp)$/.test(f.type)) {
+    try {
+      const bm = await createImageBitmap(f), s = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+      if (s < 1 || f.size > 1500000) {
+        const c = document.createElement('canvas'); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+        c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+        blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)); name = name.replace(/\.[^.]+$/, '') + '.jpg';
+      }
+    } catch (e) {}
+  }
+  return { blob, name };
+}
+const b64 = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(blob); });
+const clean = s => s.normalize('NFKD').replace(/[^\w.\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'photo';
+
+$('#go').onclick = async () => {
+  const files = [...$('#files').files];
+  if (!files.length) return log('Please choose photos first.', 'err');
+  let folder = $('#existing').value;
+  if (!folder) {
+    const n = $('#name').value.replace(/[\\/:*?"<>|]+/g, ' ').trim();
+    if (!n) return log('Please type the event name.', 'err');
+    folder = ($('#month').value ? $('#month').value + ' ' : '') + n;
+  }
+  $('#go').disabled = true;
+  try {
+    const used = new Set(), tree = [];
+    for (let i = 0; i < files.length; i++) {
+      log('Uploading photo ' + (i + 1) + ' of ' + files.length + '...');
+      const { blob, name } = await prep(files[i]);
+      const ext = (name.match(/\.[^.]+$/) || ['.jpg'])[0].toLowerCase(), base = clean(name.replace(/\.[^.]+$/, ''));
+      let fn = base + ext, k = 1; while (used.has(fn)) fn = base + '-' + (++k) + ext; used.add(fn);
+      const b = await api('/git/blobs', { method: 'POST', body: JSON.stringify({ content: await b64(blob), encoding: 'base64' }) });
+      tree.push({ path: 'gallery/' + folder + '/' + fn, mode: '100644', type: 'blob', sha: b.sha });
+    }
+    log('Saving all photos together...');
+    const ref = await api('/git/ref/heads/' + branch);
+    const commit = await api('/git/commits/' + ref.object.sha);
+    const t = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+    const c = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Add ' + files.length + ' photos to ' + folder, tree: t.sha, parents: [ref.object.sha] }) });
+    await api('/git/refs/heads/' + branch, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+    log('Done! ' + files.length + ' photos saved to "' + folder + '". They will appear on your website in 1 to 2 minutes.', 'ok');
+    $('#files').value = ''; $('#thumbs').replaceChildren();
+  } catch (e) { log('Upload failed: ' + e.message + '. Nothing was published. Please try again, or open the editor and log in again.', 'err'); }
+  $('#go').disabled = false;
+};
+</script>
+</body></html>
