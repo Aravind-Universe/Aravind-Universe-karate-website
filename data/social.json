@@ -1,7 +1,12 @@
 {
   "items": [
-    { "platform": "Instagram", "url": "https://www.instagram.com/your-page" },
-    { "platform": "Facebook", "url": "https://www.facebook.com/your-page" },
-    { "platform": "YouTube", "url": "https://www.youtube.com/@your-channel" }
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/arvind_karate_master?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw=="
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/arvind.doddaiah"
+    }
   ]
 }
