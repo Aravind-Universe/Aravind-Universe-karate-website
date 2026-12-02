@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Manage and delete photos</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 24px 110px;background:#fffaf5;color:#2b2540}
+h1{margin:0 0 6px}h2{margin:34px 0 6px}h3{margin:20px 0 8px}a{color:inherit}
+button{font:inherit;font-weight:600;padding:10px 24px;border:0;border-radius:999px;background:#ff7a7a;color:#2b2540;cursor:pointer}
+button.alt{background:#e9e2ff;padding:6px 16px;font-size:15px;margin-left:10px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{position:relative;display:block;border-radius:12px;overflow:hidden;background:#fff;border:3px solid transparent;cursor:pointer}
+.tile img{width:100%;height:92px;object-fit:cover;display:block;background:#eee}
+.tile input{position:absolute;top:8px;left:8px;width:22px;height:22px;margin:0}
+.tile.sel{border-color:#ff7a7a}
+.tile small{display:block;padding:4px 6px;font-size:12px;word-break:break-all}
+.badge{position:absolute;right:6px;top:6px;background:#ffe69a;font-size:11px;padding:2px 8px;border-radius:99px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#msg{margin-top:14px;font-weight:600}.ok{color:#17803d}.err{color:#b3261e}[hidden]{display:none!important}.muted{color:#6b6580}
+</style></head><body>
+<h1>Manage and delete photos</h1>
+<p>Tick the photos you want to remove, then click <b>Delete selected</b>. All deletions are saved together. <a href="upload.html">Upload photos</a> | <a href="./">Back to the editor</a></p>
+<p id="auth" class="err" hidden>Please <a href="./">open the editor</a>, log in with GitHub, and then come back to this page.</p>
+<div id="msg"></div>
+<div id="root"></div>
+<div class="bar"><span id="count">0 selected</span><button id="del" disabled>Delete selected</button></div>
+<script>
+const $ = s => document.querySelector(s);
+const msg = (t, c) => { $('#msg').textContent = t; $('#msg').className = c || ''; };
+let token = null, repo = '', branch = 'main';
+const selected = new Map();
+const IMG = /\.(jpe?g|png|webp|gif)$/i;
+
+function findToken() {
+  const keys = ['decap-cms-user', 'netlify-cms-user'];
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/-user$/.test(k) && !keys.includes(k)) keys.push(k); }
+  for (const k of keys) { try { const u = JSON.parse(localStorage.getItem(k) || 'null'); if (u && u.token) return u.token; } catch (e) {} }
+  return null;
+}
+async function api(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + repo + path, Object.assign({}, opt, {
+    headers: { Authorization: 'token ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } }));
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch (e) {} throw new Error(r.status + ' ' + m); }
+  return r.json();
+}
+const list = async p => { try { return await api('/contents/' + encodeURI(p) + '?ref=' + branch); } catch (e) { return []; } };
+const text = async p => { try { const f = await api('/contents/' + encodeURI(p) + '?ref=' + branch); return atob(f.content.replace(/\n/g, '')); } catch (e) { return ''; } };
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) e.setAttribute(n, v); e.append(...k); return e; };
+const upd = () => { $('#count').textContent = selected.size + ' selected'; $('#del').disabled = !selected.size; };
+
+function tile(f, used) {
+  const box = el('input', { type: 'checkbox' });
+  const t = el('label', { class: 'tile' }, el('img', { src: f.download_url, alt: f.name, loading: 'lazy' }), box, el('small', {}, f.name));
+  if (used) t.append(el('span', { class: 'badge' }, 'used on site'));
+  box.onchange = () => {
+    t.classList.toggle('sel', box.checked);
+    box.checked ? selected.set(f.path, { used }) : selected.delete(f.path);
+    upd();
+  };
+  return t;
+}
+async function load() {
+  const root = $('#root'); root.replaceChildren(); selected.clear(); upd();
+  const used = (await Promise.all(['data/about.json', 'data/gallery.json', 'data/site.json'].map(text))).join('\n');
+  root.append(el('h2', {}, 'Event photos (added with the upload page)'));
+  const dirs = (await list('gallery')).filter(x => x.type === 'dir');
+  if (!dirs.length) root.append(el('p', { class: 'muted' }, 'No events here yet.'));
+  for (const d of dirs) {
+    const files = (await list(d.path)).filter(x => x.type === 'file' && IMG.test(x.name));
+    if (!files.length) continue;
+    const grid = el('div', { class: 'grid' }), tiles = files.map(f => tile(f, false));
+    tiles.forEach(t => grid.append(t));
+    const all = el('button', { class: 'alt', type: 'button' }, 'Select all');
+    all.onclick = () => tiles.forEach(t => { const c = t.querySelector('input'); if (!c.checked) { c.checked = true; c.onchange(); } });
+    root.append(el('h3', {}, d.name + ' (' + files.length + ')', all), grid);
+  }
+  root.append(el('h2', {}, 'Photos uploaded in the editor (About photo, logo, event photos)'));
+  const ups = (await list('images/uploads')).filter(x => x.type === 'file' && IMG.test(x.name));
+  if (!ups.length) root.append(el('p', { class: 'muted' }, 'No photos here.'));
+  else { const g = el('div', { class: 'grid' }); ups.forEach(f => g.append(tile(f, used.includes(f.name)))); root.append(g); }
+}
+$('#del').onclick = async () => {
+  const paths = [...selected.keys()], inUse = [...selected.values()].filter(v => v.used).length;
+  if (!paths.length) return;
+  if (!confirm('Delete ' + paths.length + ' photo(s)?' + (inUse ? '\n\n' + inUse + ' of them are still used on the website (About, Gallery or logo). Please also remove them in the editor, or they will show as broken.' : ''))) return;
+  $('#del').disabled = true; msg('Deleting...');
+  try {
+    const ref = await api('/git/ref/heads/' + branch);
+    const commit = await api('/git/commits/' + ref.object.sha);
+    const tree = paths.map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
+    const t = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+    const c = await api('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Delete ' + paths.length + ' photos', tree: t.sha, parents: [ref.object.sha] }) });
+    await api('/git/refs/heads/' + branch, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+    msg('Deleted ' + paths.length + ' photo(s). The website updates in 1 to 2 minutes (after you publish it in Netlify).', 'ok');
+    await load();
+  } catch (e) { msg('Delete failed: ' + e.message + '. Nothing was changed.', 'err'); upd(); }
+};
+(async () => {
+  try {
+    const cfg = await (await fetch('config.yml')).text();
+    repo = (cfg.match(/^\s*repo:\s*([^\s#]+)/m) || [])[1];
+    branch = (cfg.match(/^\s*branch:\s*([^\s#]+)/m) || [])[1] || 'main';
+  } catch (e) {}
+  token = findToken();
+  if (!token || !repo) { $('#auth').hidden = false; return; }
+  msg('Loading photos...');
+  try { await load(); msg(''); } catch (e) { msg('Could not load photos: ' + e.message, 'err'); }
+})();
+</script>
+</body></html>
