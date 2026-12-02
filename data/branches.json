@@ -1,16 +1,28 @@
 {
   "items": [
     {
+      "name": "Mallathahalli",
+      "address": "152, 5th Cross Rd, NGEF Layout, Mallathahalli, Bengaluru, Karnataka 560056",
+      "timings": "[Tue,Thurs 05:00pm to 06:00pm] ",
+      "maps_url": "https://share.google/VI5VYMMCIOg6uJYJv"
+    },
+    {
       "name": "Ittamadu Branch",
       "address": "KEB Main Rd, Ittamadu, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
       "timings": "[Tue,Thurs,Sat 06:30pm to 07:30 pm] ",
       "maps_url": "https://share.google/Kbzn6b5RtggnNSQQI"
     },
     {
-      "name": "Mallathahalli",
-      "address": "152, 5th Cross Rd, NGEF Layout, Mallathahalli, Bengaluru, Karnataka 560056",
-      "timings": "[Tue,Thurs 05:00pm to 06:00pm] [Sat 4:00pm-6:00pm]",
+      "name": "Saturday overall physical fitness class ",
+      "address": "Malatahalli Branch",
+      "timings": "4:00pm-6:00pm",
       "maps_url": "https://share.google/VI5VYMMCIOg6uJYJv"
+    },
+    {
+      "name": "Sunday overall physical fitness class ",
+      "address": "KEB Road Branch",
+      "timings": "7:00am-9:00am",
+      "maps_url": "Saturday Overall physical fitness class "
     }
   ]
 }
