@@ -1,6 +1,16 @@
 {
   "items": [
-    { "name": "Main Branch", "address": "Street, Area, City", "timings": "Mon to Sat, 6 to 8 AM and 5 to 8 PM", "maps_url": "https://maps.google.com/?q=Your+Dojo+Main+Branch" },
-    { "name": "Second Branch", "address": "Street, Area, City", "timings": "Mon to Fri, 5 to 8 PM", "maps_url": "https://maps.google.com/?q=Your+Dojo+Second+Branch" }
+    {
+      "name": "Ittamadu Branch",
+      "address": "KEB Main Rd, Ittamadu, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085",
+      "timings": "[Tue,Thurs,Sat 06:30pm to 07:30 pm] ",
+      "maps_url": "https://share.google/Kbzn6b5RtggnNSQQI"
+    },
+    {
+      "name": "Mallathahalli",
+      "address": "152, 5th Cross Rd, NGEF Layout, Mallathahalli, Bengaluru, Karnataka 560056",
+      "timings": "[Tue,Thurs 05:00pm to 06:00pm] [Sat 4:00pm-6:00pm]",
+      "maps_url": "https://share.google/VI5VYMMCIOg6uJYJv"
+    }
   ]
 }
